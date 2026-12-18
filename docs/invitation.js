@@ -41,18 +41,7 @@ function updateCountdown() {
   });
   box.firstElementChild.style.visibility = "visible";
 }
-function configureForm(raw) {
-  if (!raw) return;
-  let url;
-  try { url = new URL(raw); } catch { return; }
-  if (url.protocol !== "https:" || !["forms.yandex.ru","forms.yandex.com","forms.360.yandex.ru"].includes(url.hostname) || url.pathname === "/" || url.username || url.password) return;
-  const link = document.getElementById("open-form");
-  link.href = url.href;
-  link.hidden = false;
-  document.getElementById("preview").hidden = true;
-  document.getElementById("later").hidden = true;
-}
-configureForm(window.WEDDING_FORM_URL);
+
 updateCountdown();
 setInterval(updateCountdown,5000);
 document.addEventListener("visibilitychange",updateCountdown);
