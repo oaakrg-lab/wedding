@@ -11,7 +11,18 @@
 
 <script defer src="./invitation.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap&amp;text=Локация"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
 <style>
+.location .map{min-height:320px}
+#bay{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none}
+#bay.ready{opacity:1;pointer-events:auto}
+#bay .leaflet-tile-pane{filter:grayscale(.82) sepia(.34) saturate(.86)}
+#bay .leaflet-tooltip{color:#460c19;font:18px Georgia,serif;padding:4px 10px;border:0;border-radius:20px;background:#fffaf4}
+#bay .leaflet-control-attribution{font-size:10px}
+#bay .leaflet-control-zoom a{color:#591323}
+.location .map .map-label{bottom:26px;z-index:2;text-decoration:none}
+.location .map-label:focus-visible{outline:2px solid #591323}
+
 .location-title{color:var(--wine);font:400 clamp(3.6rem,15vw,6rem)/1.22 "Great Vibes","Times New Roman",serif}
 .location .map{aspect-ratio:700/510;margin-block:1.2em;background:#faf3ea}
 .location .map:after{display:none}
@@ -39,10 +50,10 @@
 <section id="location" class="location">
 <div class="location-text copy">
 <h2 class="venue location-title">Локация</h2>
-<p>Для вашего удобства мы подготовили <a class="text-link" href="https://yandex.ru/maps/org/sunny_bay/87973404963/?z=16" target="_blank" rel="noopener noreferrer" aria-label="Открыть карту Sunny Bay в новой вкладке">карту</a>. Надеемся, что вы легко найдёте место проведения свадьбы и порадуете нас своим присутствием!</p></div><a class="map" href="https://yandex.ru/maps/org/sunny_bay/87973404963/?z=16" target="_blank" rel="noopener noreferrer" aria-label="Открыть Sunny Bay в Яндекс Картах. Новая вкладка."><img class="atlas" src="./map.webp" alt="" width="880" height="627" loading="lazy"/>
+<p>Для вашего удобства мы подготовили <a class="text-link" href="https://yandex.ru/maps/org/sunny_bay/87973404963/?z=16" target="_blank" rel="noopener noreferrer" aria-label="Открыть карту Sunny Bay в новой вкладке">карту</a>. Надеемся, что вы легко найдёте место проведения свадьбы и порадуете нас своим присутствием!</p></div><div class="map"><img class="atlas" src="./map.webp" alt="" width="880" height="627" loading="lazy"/>
 <svg class="pin-layer" aria-hidden="true" viewBox="0 0 700 510">
 <g transform="translate(352 238)"><path fill="#591323" stroke="#fff9f3" stroke-width="2" d="M0 2C-6 -19 -43 -45 -43 -67a43 43 0 1 1 86 0C43 -45 6 -19 0 2Z"/><circle cy="-67" r="30" fill="#fff9f3"/><path fill="#591323" d="M0 -47L-16 -63C-29 -78 -9 -90 0 -77C9 -90 29 -78 16 -63Z"/></g>
-<rect x="403" y="146" width="172" height="51" rx="25" fill="#fffaf4"/><text x="489" y="181" text-anchor="middle" font-family="Georgia,serif" font-size="31" fill="#460c19">Sunny Bay</text></svg><span class="copyright">© Яндекс</span><span class="map-label"><svg width="17" height="20" viewBox="0 0 18 21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8C16 13 9 20 9 20S2 13 2 8a7 7 0 1 1 14 0Z"></path><circle cx="9" cy="8" r="2.6"></circle></svg>Открыть в Яндекс Картах</span></a>
+<rect x="403" y="146" width="172" height="51" rx="25" fill="#fffaf4"/><text x="489" y="181" text-anchor="middle" font-family="Georgia,serif" font-size="31" fill="#460c19">Sunny Bay</text></svg><span class="copyright">© Яндекс</span><div id="bay" aria-label="Интерактивная карта Sunny Bay" role="region"></div><a class="map-label" href="https://yandex.ru/maps/org/sunny_bay/87973404963/?z=16" target="_blank" rel="noopener noreferrer" aria-label="Открыть Sunny Bay в Яндекс Картах. Новая вкладка."><svg width="17" height="20" viewBox="0 0 18 21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8C16 13 9 20 9 20S2 13 2 8a7 7 0 1 1 14 0Z"></path><circle cx="9" cy="8" r="2.6"></circle></svg>Открыть в Яндекс Картах</a></div>
 <div class="venue-details copy" id="moscow"><a class="place" href="https://yandex.ru/maps/org/sunny_bay/87973404963/?z=16" target="_blank" rel="noopener noreferrer" aria-label="Москва. Пирогово Эвент, шатёр Sunny Bay. Открыть в Яндекс Картах"><img class="lettering city" src="./ink/city.svg" width="246" height="48" alt="Москва" draggable="false"/><img class="lettering bay" src="./ink/bay.svg" width="677" height="98" alt="Пирогово Эвент, шатёр «Sunny Bay»" draggable="false"/></a></div></section>
 <div id="programme" class="festivities wine tear-both">
 <div class="agenda">
@@ -80,5 +91,23 @@
 <div class="hands"><img alt="Руки Александра и Дарьи и помолвочное кольцо" class="ring-photo" src="./rings.jpg" width="1497" height="2048" loading="lazy"/>
 <p class="welcome">Будем ждать Вас!</p></div>
 <div class="farewell wine tear-top" aria-hidden="true"></div></footer></main>
+<script>
+(function(){
+ const box=document.getElementById('bay');
+ function start(){
+ const point=[55.984318,37.713955];
+ const map=L.map(box,{scrollWheelZoom:false,attributionControl:false}).setView(point,16);
+ L.control.attribution({prefix:false}).addTo(map);
+ const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
+ tiles.once('tileload',()=>box.classList.add('ready'));
+ tiles.addTo(map);
+ const icon=L.divIcon({className:'sunny-pin',iconSize:[44,56],iconAnchor:[22,56],tooltipAnchor:[0,-55],html:'<svg width="44" height="56" viewBox="0 0 44 56" aria-hidden="true"><path fill="#591323" stroke="white" d="M22 55C18 44 1 36 1 22a21 21 0 1 1 42 0C43 36 26 44 22 55Z"/><circle cx="22" cy="22" r="15" fill="#fffaf4"/><path fill="#591323" d="M22 32L14 24C7 16 18 10 22 17C26 10 37 16 30 24Z"/></svg>'});
+ L.marker(point,{icon,title:'Sunny Bay'}).addTo(map).bindTooltip('Sunny Bay',{permanent:true,direction:'top'}).on('click',()=>map.setView(point,17));
+ if(window.ResizeObserver)new ResizeObserver(()=>map.invalidateSize()).observe(box);
+ }
+ function loadMap(url,backup){const s=document.createElement('script');s.src=url;s.onload=start;if(backup)s.onerror=()=>loadMap(backup);document.head.appendChild(s)}
+ loadMap('https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');
+})();
+</script>
 </body>
 </html>
