@@ -31,7 +31,33 @@
 .location .atlas{position:absolute;left:-18.57143%;top:-7.45098%;width:142.85714%;height:auto;max-width:none;filter:sepia(.52) saturate(.72);opacity:.84}
 .location .map:hover .atlas{transform:none}
 .location .pin-layer{position:absolute;inset:0;width:100%;height:100%}
-</style></head>
+</style><script>if(new URLSearchParams(location.search).get('palette')==='gold')document.documentElement.classList.add('gold')</script>
+<style>
+html.gold{
+ --paper:#fffefa;--wine:#79571f;--ink:#51412d;--milk:#483821;--rose:#55432d;--glow:#fdf9f1;
+ --gild:brightness(0) saturate(100%) invert(35%) sepia(43%) saturate(782%) hue-rotate(359deg) brightness(90%) contrast(91%);
+}
+.gold .wine{background:radial-gradient(ellipse at 92% 10%,#fffaf1,transparent 58%),linear-gradient(130deg,#e4cfaa,#f2e7d4 52%,#e6d3b3)}
+.gold .cover{background:radial-gradient(ellipse at 52% 32%,#fffdf7,transparent 65%),linear-gradient(125deg,#dfc79e,#f8f0df 52%,#d9bd8f)}
+.gold .lettering,.gold .request-list p:before{filter:var(--gild)}
+.gold .names{filter:var(--gild) brightness(.77)}
+.gold .wedding{opacity:.76}
+.gold .week{color:#5d4a30}
+.gold .weekday{color:#72511e;font-weight:700}
+.gold .highlight{color:white}
+.gold .highlight:before,.gold .submit{background:#79571f}
+.gold .programme li+li:before,.gold .dresscode:before{background:#ad895e}
+.gold .countdown{border-color:#b89a6b}
+.gold input[type=text],.gold input[type=radio]{border-color:#ab8c5c}
+.gold input::placeholder,.gold fieldset label{color:var(--ink)}
+.gold .map:hover .map-label,.gold .submit:hover{background:#604318;color:white}
+.gold :focus-visible{outline-color:#906522}
+.gold #bay .leaflet-control-zoom a,.gold #bay .leaflet-tooltip{color:#704e1b}
+.gold .pin-layer [fill="#591323"],.gold .sunny-pin path[fill="#591323"]{fill:#946924}
+.gold .pin-layer text{fill:#674716}
+.gold .remaining{color:#674716}
+</style>
+</head>
 <body>
 <main>
 <header class="cover wine tear-bottom">
