@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
+<script>if(new URLSearchParams(location.search).get("palette")==="gold")location.replace("./gold.html"+location.hash)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Александр &amp; Дарья — Свадебное приглашение</title>
@@ -31,7 +32,7 @@
 .location .atlas{position:absolute;left:-18.57143%;top:-7.45098%;width:142.85714%;height:auto;max-width:none;filter:sepia(.52) saturate(.72);opacity:.84}
 .location .map:hover .atlas{transform:none}
 .location .pin-layer{position:absolute;inset:0;width:100%;height:100%}
-</style><script>if(new URLSearchParams(location.search).get('palette')==='gold')document.documentElement.classList.add('gold')</script>
+</style>
 <style>
 html.gold{
  --paper:#fffefa;--wine:#79571f;--ink:#51412d;--milk:#483821;--rose:#55432d;--glow:#fdf9f1;
@@ -136,21 +137,6 @@ html.gold{
  loadMap('https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');
 })();
 </script>
-<script>
-if(document.documentElement.classList.contains('gold')){
- document.title='Александр и Дарья — Свадебное приглашение';
- const names=document.querySelector('.cover .names');
- const frame=document.createElement('span');
- frame.className='names';
- frame.style.display='block';
- frame.setAttribute('role','img');
- frame.setAttribute('aria-label','Александр и Дарья');
- frame.innerHTML='<svg aria-hidden="true" viewBox="0 0 512 279" style="display:block;width:100%"><defs><clipPath id="couple"><path d="M0 0H512V90H0ZM0 190H512V279H0Z"/></clipPath></defs><image href="./ink/names.svg" width="512" height="279" clip-path="url(#couple)"/><text x="256" y="156" fill="white" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="78">и</text></svg>';
- names.replaceWith(frame);
- const photos=document.createElement('script');
- photos.src='./gold-photos.js';
- document.head.appendChild(photos);
-}
-</script>
+
 </body>
 </html>
