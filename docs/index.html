@@ -88,6 +88,27 @@ body .wine{background:radial-gradient(ellipse at 98% 5%,#fce8e5,transparent 49%)
 }
 .hands .ring-photo{object-position:center 68%}
 .welcome{background:linear-gradient(to bottom,#fffffffb,#ffffffeb 15%,#ffffff00 40%)}
+</style><style>
+@media (max-width:759px){
+ main{--guest-size:clamp(1.125rem,4.9vw,1.375rem)}
+ .copy,.dresscode,.programme,.calendar-left,.countdown{text-align:center}
+ main h2,main h2 .lettering,.venue-details .place,.place .lettering{margin-inline:auto}
+ .location-title{width:100%}
+ .intro p,.location-text p,.dresscode p,.request-list p,.reply-guide p,.programme li,.remaining>span:last-child{
+  font-size:var(--guest-size);line-height:1.5;letter-spacing:-.014em;text-align:center;text-wrap:balance;max-width:32em;margin-inline:auto
+ }
+ .remaining>span:last-child{line-height:1.15}
+ .programme li{padding-inline:var(--pad)}
+ .copy p+p{margin-top:.85em}
+ .reply-guide .sample{padding:0;border:0;margin-top:.4em;font-weight:700;line-height:1.4}
+ .reply-guide .sample+p{margin-top:1.35em}
+ .week{width:min(82%,25rem);font-size:clamp(1.06rem,4.55vw,1.3rem)}
+ .venue-details .place{width:min(88vw,26rem)}
+ .place .city{margin-bottom:1rem}
+ .location .map{margin-block:1.6rem}
+ .intro{padding-bottom:.85rem}
+ .request-list p{text-wrap:pretty}
+}
 </style></head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
