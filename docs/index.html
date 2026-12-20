@@ -173,10 +173,13 @@ body .wine{background:radial-gradient(ellipse at 98% 5%,#fce8e5,transparent 49%)
  .requests::after{--size:min(32vw,26rem)}
 }
 </style><style>.location .map{display:block;height:auto;aspect-ratio:auto;background:transparent;overflow:visible}.venue-frame{position:relative;isolation:isolate;overflow:hidden;height:clamp(320px,47svh,470px);background:#faf3ea}.venue-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px auto 0;padding:0 4%;max-width:520px}.location .venue-links a{display:grid;place-content:center;text-align:center;text-decoration:none;background:#fff8f7;color:#823444;border:1px solid #b7848c;border-radius:12px;min-height:60px;font:500 clamp(14px,3.8vw,17px)/1.3 system-ui,sans-serif}.location .venue-links a:is(:hover,:focus-visible){color:white;background:#823444}</style><style>
-.venue-frame .heart-start{position:absolute;inset:0;z-index:3;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y;box-shadow:none}
-.venue-frame .heart-start:focus-visible{outline:3px solid #883b4a;outline-offset:-4px}
-.heart-start svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-96%);width:56px;height:50px;filter:drop-shadow(0 3px 4px #57182945);overflow:visible}
-
+#sunny-map{position:absolute;inset:0;text-align:left;color:#49332d;background:#faf3ea}
+#sunny-map .bay-heart{width:106px;height:76px;text-align:center;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bay-heart svg{width:44px;height:40px;filter:drop-shadow(0 2px 3px #50212950)}
+.bay-heart span{background:#fffcf8;color:#782b3c;border-radius:20px;padding:3px 11px;font:17px/1.2 Georgia,serif;box-shadow:0 2px 7px #56213322;white-space:nowrap}
+#sunny-map .maplibregl-ctrl-attrib,#sunny-map .leaflet-control-attribution{font:10px/1.5 Arial,sans-serif}
+#sunny-map .leaflet-tile-pane{filter:saturate(.76) sepia(.08)}
+.venue-frame .bay-notice{position:absolute;inset:35% 8% auto;text-align:center;color:#782b3c;font:16px/1.5 Georgia,serif}
 </style></head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -200,7 +203,7 @@ body .wine{background:radial-gradient(ellipse at 98% 5%,#fce8e5,transparent 49%)
 <section id="location" class="location">
 <div class="location-text copy">
 <h2 class="venue location-title">Локация</h2>
-<p>Для вашего удобства мы подготовили <a class="text-link" href="https://yandex.ru/maps/org/sunny_bay/87973404963/?z=16" target="_blank" rel="noopener noreferrer" aria-label="Открыть карту Sunny Bay в новой вкладке">карту</a>. Надеемся, что вы легко найдёте место проведения свадьбы и порадуете нас своим присутствием!</p></div><div class="map"><div class="venue-frame"><iframe title="Шатёр Sunny Bay на Яндекс Картах" style="border:none;display:block;width:100%;height:100%" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=37.713955%2C55.984318&amp;z=17&amp;l=map&amp;pt=37.713955%2C55.984318%2Cpm2rdm" allowfullscreen></iframe><template id="heart-preview"><button type="button" class="heart-start" aria-label="Sunny Bay — включить интерактивную карту"><svg viewBox="0 0 56 50" aria-hidden="true"><path d="M28 48C23 43 2 30 2 16C2 1 19 -3 28 9C37 -3 54 1 54 16C54 30 33 43 28 48Z" fill="#883B4A" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></button></template></div><div class="venue-links"><a href="https://yandex.ru/maps/org/sunny_bay/87973404963/?z=16" target="_blank" rel="noopener noreferrer">Открыть в<br>Яндекс Картах</a><a href="https://2gis.ru/moscow/geo/37.713955,55.984318?m=37.713955%2C55.984318%2F17" target="_blank" rel="noopener noreferrer">Открыть в<br>2ГИС</a></div></div>
+<p>Для вашего удобства мы подготовили <a class="text-link" href="https://yandex.ru/maps/org/sunny_bay/87973404963/?z=16" target="_blank" rel="noopener noreferrer" aria-label="Открыть карту Sunny Bay в новой вкладке">карту</a>. Надеемся, что вы легко найдёте место проведения свадьбы и порадуете нас своим присутствием!</p></div><div class="map"><div class="venue-frame"><div id="sunny-map" role="region" aria-label="Шатёр Sunny Bay на карте"></div><template id="bay-icon"><svg viewBox="0 0 56 50" aria-hidden="true"><path d="M28 48C23 43 2 30 2 16C2 1 19 -3 28 9C37 -3 54 1 54 16C54 30 33 43 28 48Z" fill="#883B4A" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg><span>Sunny Bay</span></template></div><div class="venue-links"><a href="https://yandex.ru/maps/org/sunny_bay/87973404963/?z=16" target="_blank" rel="noopener noreferrer">Открыть в<br>Яндекс Картах</a><a href="https://2gis.ru/moscow/geo/37.713955,55.984318?m=37.713955%2C55.984318%2F17" target="_blank" rel="noopener noreferrer">Открыть в<br>2ГИС</a></div></div>
 <div class="venue-details copy" id="moscow"><a class="place" href="https://yandex.ru/maps/org/sunny_bay/87973404963/?z=16" target="_blank" rel="noopener noreferrer" aria-label="Москва. Пирогово Эвент, шатёр Sunny Bay. Открыть в Яндекс Картах"><img class="lettering city" src="./ink/city.svg" width="246" height="48" alt="Москва" draggable="false"/><img class="lettering bay" src="./ink/bay.svg" width="677" height="98" alt="Пирогово Эвент, шатёр «Sunny Bay»" draggable="false"/></a></div></section>
 <div id="programme" class="festivities wine tear-both">
 <div class="agenda">
@@ -307,11 +310,50 @@ document.addEventListener("visibilitychange",updateCountdown);
 
 <script>
 (()=>{
- const t=document.getElementById('heart-preview'), map=t.previousElementSibling, b=t.content.firstElementChild.cloneNode(true);
- const activate=()=>{b.remove();map.removeEventListener('focus',activate)};
- b.addEventListener('click',e=>{activate();if(!e.detail)map.focus()});
- map.addEventListener('focus',activate);
- t.before(b);
+const host=document.getElementById('sunny-map'),point=[37.713955,55.984318],heart=document.getElementById('bay-icon').innerHTML;
+function library(url){
+ const css=document.createElement('link');css.rel='stylesheet';css.href=url+'.css';document.head.append(css);
+ return new Promise((ok,fail)=>{const s=document.createElement('script');s.onload=ok;s.onerror=fail;s.src=url+'.js';document.head.append(s)});
+}
+async function start(){
+ let map;
+ try{
+ await library('https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl');
+ const style=await fetch('https://tiles.openfreemap.org/styles/liberty').then(r=>r.json());
+ for(const l of style.layers){
+ const p=l.paint??={},s=l['source-layer']||'';
+ if(l.type==='background')p['background-color']='#f8f2ea';
+ if(l.type==='fill'){
+ if(s==='water')p['fill-color']='#a6d6ea';
+ if(s==='building')p['fill-color']='#dec6ad';
+ if(s==='park'||/wood|forest|grass|garden|meadow|park|scrub/.test(l.id))p['fill-color']='#c9dcbd';
+ if(/residential/.test(l.id))p['fill-color']='#f4ece5';
+ }
+ if(l.type==='line'&&s==='transportation'&&!/case|casing|rail|path|tunnel|dash|track|bridge|outline/.test(l.id))p['line-color']='#fffdf7';
+ if(l.type==='symbol'&&l.layout?.['text-field']){
+ p['text-color']='#60473f';p['text-halo-color']='#fffaf6';
+ if(s!=='transportation_name'||!l.id.includes('shield')){
+ if(JSON.stringify(l.layout['text-field']).includes('name'))l.layout['text-field']=['coalesce',['get','name:ru'],['get','name'],['get','name:latin'],''];
+ }
+ }
+ }
+ map=new maplibregl.Map({container:host,style,center:point,zoom:15.65,minZoom:5,maxZoom:19,dragRotate:false,scrollZoom:false,attributionControl:false});
+ map.addControl(new maplibregl.AttributionControl({compact:true}));
+ map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+ const el=document.createElement('div');el.className='bay-heart';el.innerHTML=heart;
+ new maplibregl.Marker({element:el,anchor:'center',offset:[0,-2]}).setLngLat(point).addTo(map);
+ await new Promise((ok,fail)=>{map.once('load',ok);setTimeout(fail,14000)});
+ }catch(e){
+ if(map)map.remove();host.replaceChildren();
+ try{
+ await library('https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet');
+ const xy=[point[1],point[0]],m=L.map(host,{scrollWheelZoom:false}).setView(xy,17);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
+ L.marker(xy,{icon:L.divIcon({html:heart,className:'bay-heart',iconSize:[106,76],iconAnchor:[53,40]}),interactive:false}).addTo(m);
+ }catch(e){host.innerHTML='<div class="bay-notice">Шатёр «Sunny Bay»<br>Откройте карту по одной из ссылок ниже.</div>'}
+ }
+}
+if('IntersectionObserver' in window){const obs=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){obs.disconnect();start()}},{rootMargin:'900px'});obs.observe(host)}else start();
 })();
 </script></body>
 </html>
