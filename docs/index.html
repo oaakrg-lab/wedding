@@ -10,8 +10,8 @@
 <link rel="icon" href="./favicon.svg">
 <link rel="stylesheet" href="./styles.css">
 
-<script defer src="./invitation.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap&amp;text=Локация"/>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
 <style>
 .location .map{min-height:320px}
@@ -113,6 +113,14 @@ body .wine{background:radial-gradient(ellipse at 98% 5%,#fce8e5,transparent 49%)
  .intro{padding-bottom:.85rem}
  .request-list p{text-wrap:pretty}
 }
+</style><style>
+#countdown{width:min(94%,43rem);margin:clamp(2rem,7vw,4rem) auto 0;padding-top:clamp(1.45rem,5vw,2.7rem);border-top:1px solid #dcc7c6}
+#countdown h2{color:#361e20;font:400 clamp(1.8rem,8.35vw,4rem)/1.32 "Great Vibes",Georgia,serif;letter-spacing:normal;margin:0 auto .55em;text-wrap:balance}
+#countdown .timer{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:0;align-items:center}
+#countdown .remaining{min-width:0;gap:clamp(.45rem,1.8vw,.9rem)}
+#countdown .remaining+.remaining{border-left:1px solid #d5baba}
+#countdown .digits{font-size:min(6.9vw,3rem);gap:.07em;height:1em}
+#countdown .remaining>span:last-child{font-size:clamp(.78rem,3.55vw,1.15rem);line-height:1.3;text-align:center;margin:0 auto;letter-spacing:normal}
 </style></head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -157,11 +165,64 @@ body .wine{background:radial-gradient(ellipse at 98% 5%,#fce8e5,transparent 49%)
 <p>Будем рады видеть вас в любом торжественном наряде.</p></div></section></div>
 <section id="countdown" class="countdown">
 <div style="visibility:hidden">
-<h2><img class="lettering soon" src="./ink/soon.svg" alt="Совсем скоро" width="503" height="186"/></h2>
-<div role="timer" class="timer" aria-label="До начала праздника">
-<div class="remaining"><span class="digits"><span class="screen-reader">0 </span><svg style="width:0.9137931034482759em" viewBox="0 0 106 117" height="1em" aria-hidden="true"><path d="M53 1 Q104 1 104 58 Q104 116 53 116 Q2 116 2 58 Q2 1 53 1 M48 3 C22 3 17 26 17 57 C17 91 30 114 58 114 C82 114 89 92 89 61 C89 26 76 3 48 3Z" fill="currentColor" fill-rule="evenodd"></path></svg><svg style="width:0.9137931034482759em" viewBox="0 0 106 117" height="1em" aria-hidden="true"><path d="M53 1 Q104 1 104 58 Q104 116 53 116 Q2 116 2 58 Q2 1 53 1 M48 3 C22 3 17 26 17 57 C17 91 30 114 58 114 C82 114 89 92 89 61 C89 26 76 3 48 3Z" fill="currentColor" fill-rule="evenodd"></path></svg></span><span>дней</span></div>
-<div class="remaining"><span class="digits"><span class="screen-reader">0 </span><svg style="width:0.9137931034482759em" viewBox="0 0 106 117" height="1em" aria-hidden="true"><path d="M53 1 Q104 1 104 58 Q104 116 53 116 Q2 116 2 58 Q2 1 53 1 M48 3 C22 3 17 26 17 57 C17 91 30 114 58 114 C82 114 89 92 89 61 C89 26 76 3 48 3Z" fill="currentColor" fill-rule="evenodd"></path></svg><svg style="width:0.9137931034482759em" viewBox="0 0 106 117" height="1em" aria-hidden="true"><path d="M53 1 Q104 1 104 58 Q104 116 53 116 Q2 116 2 58 Q2 1 53 1 M48 3 C22 3 17 26 17 57 C17 91 30 114 58 114 C82 114 89 92 89 61 C89 26 76 3 48 3Z" fill="currentColor" fill-rule="evenodd"></path></svg></span><span>часов</span></div>
-<div class="remaining"><span class="digits"><span class="screen-reader">0 </span><svg style="width:0.9137931034482759em" viewBox="0 0 106 117" height="1em" aria-hidden="true"><path d="M53 1 Q104 1 104 58 Q104 116 53 116 Q2 116 2 58 Q2 1 53 1 M48 3 C22 3 17 26 17 57 C17 91 30 114 58 114 C82 114 89 92 89 61 C89 26 76 3 48 3Z" fill="currentColor" fill-rule="evenodd"></path></svg><svg style="width:0.9137931034482759em" viewBox="0 0 106 117" height="1em" aria-hidden="true"><path d="M53 1 Q104 1 104 58 Q104 116 53 116 Q2 116 2 58 Q2 1 53 1 M48 3 C22 3 17 26 17 57 C17 91 30 114 58 114 C82 114 89 92 89 61 C89 26 76 3 48 3Z" fill="currentColor" fill-rule="evenodd"></path></svg></span><span>минут</span></div></div><img class="lettering until" alt="до дня нашей свадьбы" width="618" height="262" src="./ink/until.svg"/></div></section></div>
+<h2>До дня нашей свадьбы</h2>
+<div role="timer" class="timer" aria-label="До начала праздника" aria-live="off">
+<div class="remaining"><span class="digits"></span><span>дней</span></div>
+<div class="remaining"><span class="digits"></span><span>часов</span></div>
+<div class="remaining"><span class="digits"></span><span>минут</span></div>
+<div class="remaining"><span class="digits"></span><span>секунд</span></div>
+</div></div></section>
+<script>(()=>{"use strict";
+const date = Date.parse("2027-07-15T14:00:00+03:00");
+const paths = [
+  [106,"M53 1 Q104 1 104 58 Q104 116 53 116 Q2 116 2 58 Q2 1 53 1 M48 3 C22 3 17 26 17 57 C17 91 30 114 58 114 C82 114 89 92 89 61 C89 26 76 3 48 3Z"],
+  [36,"M1 18L19 3 33 1V114L18 116V7L3 20Z"],
+  [86,"M3 17 C16 -8 81 -6 81 34 Q81 78 11 111H67V101L82 99V114L67 116V113H1V111Q66 85 66 35C66 -1 21 -10 6 22Z"],
+  [100,"M10 3V17L25 15V5H81L20 49V51Q82 42 82 81C82 120 18 123 6 96L1 104C20 125 97 120 97 80Q97 44 26 48L89 4V3Z"],
+  [89,"M58 0L71 6Q55 53 9 86H71V44L85 42V86H89V89H85V116H71V89H1V86Q45 57 58 0Z"],
+  [99,"M21 4H70L82 1V16L67 18V6H23L17 45Q97 32 97 79C97 118 36 128 2 104L5 97C31 125 80 114 80 79Q80 37 14 48Z"],
+  [105,"M1 56Q2 1 53 1 Q81 1 97 13L93 20Q73 -5 40 6Q16 14 16 54Q46 34 79 48C112 61 113 115 56 116Q1 117 1 56M16 59C16 96 31 114 56 114C100 114 101 44 52 45Q34 45 16 59Z"],
+  [94,"M3 3H92L40 116H24L86 6H18V18L3 20V3M20 78H69V81H20Z"],
+  [105,"M52 1C-5 1 -5 48 31 55C-13 66 -10 116 52 116C118 116 116 63 74 55C110 46 112 1 52 1M52 3C93 3 93 54 52 54C12 54 12 3 52 3M52 56C98 56 98 114 52 114C6 114 6 56 52 56"],
+  [105,"M103 61Q102 116 51 116 Q21 116 7 104L11 96Q22 121 63 112Q88 105 88 62Q58 82 25 69C-8 56 -9 1 48 1Q103 0 103 61M88 57C88 20 73 3 48 3C4 3 3 72 52 72Q70 72 88 57Z"]
+];
+function ending(n,forms){
+  if(n%100>10&&n%100<20)return forms[2];
+  return forms[n%10===1?0:n%10>=2&&n%10<=4?1:2];
+}
+function remaining(){return Math.max(0,Math.ceil((date-Date.now())/1000))}
+const labels=[["день","дня","дней"],["час","часа","часов"],["минута","минуты","минут"],["секунда","секунды","секунд"]];
+
+function updateCountdown() {
+  const box = document.getElementById("countdown");
+  const seconds = remaining();
+  if (seconds === 0) {
+    if(box.querySelector(".arrived")) return;
+    const greeting = document.createElement("p");
+    greeting.className = "arrived";
+    greeting.textContent = "С любовью, Александр и Дарья";
+    box.replaceChildren(greeting);
+    return;
+  }
+  const numbers = [Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];
+  box.querySelectorAll(".remaining").forEach((item,i) => {
+    const value = numbers[i];
+    if(item.dataset.value===String(value)) return;
+    item.dataset.value=String(value);
+    const digits = String(value).padStart(2,"0").split("").map(n => {
+      const [width,path] = paths[Number(n)];
+      return '<svg style="width:'+width/116+'em" viewBox="0 0 '+width+' 117" height="1em" aria-hidden="true"><path d="'+path+'" fill="currentColor" fill-rule="evenodd"/></svg>';
+    });
+    item.querySelector(".digits").innerHTML = '<span class="screen-reader">'+value+' </span>'+digits.join("");
+    item.lastElementChild.textContent = ending(value,labels[i]);
+  });
+  box.firstElementChild.style.visibility = "visible";
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+document.addEventListener("visibilitychange",updateCountdown);
+})()</script></div>
 <section id="rsvp" class="attendance copy">
 <h2><img class="lettering rsvp" src="./ink/rsvp.svg" width="619" height="255" alt="Подтвердите своё присутствие" draggable="false"/></h2>
 <div class="reply-guide" id="reply-guide">
