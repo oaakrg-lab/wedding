@@ -92,16 +92,15 @@ body .wine{background:radial-gradient(ellipse at 98% 5%,#fce8e5,transparent 49%)
 @media (max-width:759px){
  main{--guest-size:calc(clamp(1.125rem,4.9vw,1.375rem) - 1px)}
  .copy,.dresscode,.programme,.calendar-left,.countdown{text-align:center}
- main h2,main h2 .lettering,.venue-details .place,.place .lettering{margin-inline:auto}
+ main h2,main h2 .lettering,.programme time img,.programme li+li:before{margin-inline:auto;text-align:center}
+ .venue-details .place,.place .lettering{margin-inline:0 auto;text-align:left}
  .location-title{width:100%}
  .intro p,.location-text p,.dresscode p,.request-list p,.reply-guide p,.programme li,.remaining>span:last-child{
-  font-size:var(--guest-size);line-height:1.5;letter-spacing:-.014em;text-align:right;text-wrap:pretty;max-width:32em;margin-inline:auto 0
+  font-size:var(--guest-size);line-height:1.5;letter-spacing:-.014em;text-align:left;text-wrap:pretty;max-width:32em;margin-inline:auto
  }
  .remaining>span:last-child{line-height:1.15;text-align:center;margin-inline:auto}
- .intro h2 .lettering,.location-text h2,.dresscode h2 .lettering,.attendance h2 .lettering,.request-inner h2 .lettering,.programme h2 .lettering,.venue-details .place,.place .lettering,.programme time img,.programme li+li:before{margin-inline:auto 0;text-align:right}
  .programme h2{padding-inline:var(--pad)}
- .programme li+li:before{margin-right:2.5rem}
- .programme li{padding-inline:var(--pad)}
+ .programme li{padding-inline:var(--pad);text-align:center;text-wrap:balance}
  .copy p+p{margin-top:.85em}
  .reply-guide .sample{padding:0;border:0;margin-top:.4em;font-weight:700;line-height:1.4}
  .reply-guide .sample+p{margin-top:1.35em}
