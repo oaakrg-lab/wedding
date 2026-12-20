@@ -344,10 +344,10 @@ async function start(){
  new maplibregl.Marker({element:el,anchor:'center',offset:[0,-2]}).setLngLat(point).addTo(map);
  await new Promise((ok,fail)=>{map.once('load',ok);setTimeout(fail,14000)});
  }catch(e){
- if(map)map.remove();host.replaceChildren();
+ console.warn('Sunny Bay map fallback',e?.message||'Map timeout');if(map)map.remove();host.replaceChildren();
  try{
  await library('https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet');
- const xy=[point[1],point[0]],m=L.map(host,{scrollWheelZoom:false}).setView(xy,17);
+ const xy=[point[1],point[0]],m=L.map(host,{scrollWheelZoom:false}).setView(xy,16);
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
  L.marker(xy,{icon:L.divIcon({html:heart,className:'bay-heart',iconSize:[106,76],iconAnchor:[53,40]}),interactive:false}).addTo(m);
  }catch(e){host.innerHTML='<div class="bay-notice">Шатёр «Sunny Bay»<br>Откройте карту по одной из ссылок ниже.</div>'}
