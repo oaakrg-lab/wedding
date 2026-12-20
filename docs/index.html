@@ -178,7 +178,7 @@ body .wine{background:radial-gradient(ellipse at 98% 5%,#fce8e5,transparent 49%)
 .bay-heart svg{width:44px;height:40px;filter:drop-shadow(0 2px 3px #50212950)}
 .bay-heart span{background:#fffcf8;color:#782b3c;border-radius:20px;padding:3px 11px;font:17px/1.2 Georgia,serif;box-shadow:0 2px 7px #56213322;white-space:nowrap}
 #sunny-map .maplibregl-ctrl-attrib,#sunny-map .leaflet-control-attribution{font:10px/1.5 Arial,sans-serif}
-#sunny-map .leaflet-tile-pane{filter:saturate(.76) sepia(.08)}
+#sunny-map .leaflet-tile-pane{filter:saturate(1.13) sepia(.035)}
 .venue-frame .bay-notice{position:absolute;inset:35% 8% auto;text-align:center;color:#782b3c;font:16px/1.5 Georgia,serif}
 </style></head>
 <body>
@@ -322,23 +322,40 @@ async function start(){
  const style=await fetch('https://tiles.openfreemap.org/styles/liberty').then(r=>r.json());
  for(const l of style.layers){
  const p=l.paint??={},s=l['source-layer']||'';
+ if(l.type==='fill-extrusion'&&s==='building')p['fill-extrusion-color']='#dfc4a6';
  if(l.type==='background')p['background-color']='#f8f2ea';
  if(l.type==='fill'){
- if(s==='water')p['fill-color']='#a6d6ea';
+ if(s==='water')p['fill-color']='#87cde9';
  if(s==='building')p['fill-color']='#dec6ad';
- if(s==='park'||/wood|forest|grass|garden|meadow|park|scrub/.test(l.id))p['fill-color']='#c9dcbd';
+ if(s==='park'||/wood|forest|grass|garden|meadow|park|scrub/.test(l.id))p['fill-color']='#a9d29e';
+ if(s==='landcover'&&/grass|wood|forest/.test(JSON.stringify(l.filter)))p['fill-color']='#add59d';
  if(/residential/.test(l.id))p['fill-color']='#f4ece5';
  }
  if(l.type==='line'&&s==='transportation'&&!/case|casing|rail|path|tunnel|dash|track|bridge|outline/.test(l.id))p['line-color']='#fffdf7';
  if(l.type==='symbol'&&l.layout?.['text-field']){
+ if(['poi','transportation_name','park'].includes(s)&&l.minzoom>=15&&l.minzoom<=17)l.minzoom-=1;
  p['text-color']='#60473f';p['text-halo-color']='#fffaf6';
  if(s!=='transportation_name'||!l.id.includes('shield')){
  if(JSON.stringify(l.layout['text-field']).includes('name'))l.layout['text-field']=['coalesce',['get','name:ru'],['get','name'],['get','name:latin'],''];
  }
  }
  }
- map=new maplibregl.Map({container:host,style,center:point,zoom:15.65,minZoom:5,maxZoom:19,dragRotate:false,scrollZoom:false,attributionControl:false});
- map.addControl(new maplibregl.AttributionControl({compact:true}));
+ const font=style.layers.find(l=>l.type==='symbol'&&typeof l.layout?.['text-font']?.[0]==='string'&&l.layout['text-font'].every(v=>typeof v==='string'))?.layout['text-font'];
+ if(font){
+ style.sources.venueGuides={type:'geojson',data:{type:'FeatureCollection',features:[
+ ['1-й Пироговский залив',37.7096,55.98294,'#235d79'],
+ ['Пироговский пляж',37.71795,55.98503,'#466343']
+ ].map(([label,x,y,color])=>({type:'Feature',properties:{label,color},geometry:{type:'Point',coordinates:[x,y]}}))}};
+ style.layers.push({id:'venue-guides',type:'symbol',source:'venueGuides',minzoom:14.5,maxzoom:17,layout:{'text-field':['get','label'],'text-font':font,'text-size':12,'text-max-width':7,'text-padding':5},paint:{'text-color':['get','color'],'text-halo-color':'#ffffff','text-halo-width':1.4}});
+ }
+ map=new maplibregl.Map({container:host,style,center:point,zoom:14.78,minZoom:5,maxZoom:19,dragRotate:false,scrollZoom:false,attributionControl:false});
+ map.addControl(new maplibregl.AttributionControl({compact:true,compactShow:false}));
+ map.once('load',()=>{
+ const info=host.querySelector('.maplibregl-ctrl-attrib');
+ if(info?.classList.contains('maplibregl-compact-show'))info.querySelector('button')?.click();
+ if(info?.classList.contains('maplibregl-compact'))info.classList.remove('maplibregl-compact-show');
+ if(info?.tagName==='DETAILS')info.open=false;
+ });
  map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
  const el=document.createElement('div');el.className='bay-heart';el.innerHTML=heart;
  new maplibregl.Marker({element:el,anchor:'center',offset:[0,-2]}).setLngLat(point).addTo(map);
@@ -347,7 +364,8 @@ async function start(){
  console.warn('Sunny Bay map fallback',e?.message||'Map timeout');if(map)map.remove();host.replaceChildren();
  try{
  await library('https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet');
- const xy=[point[1],point[0]],m=L.map(host,{scrollWheelZoom:false}).setView(xy,16);
+ const xy=[point[1],point[0]],m=L.map(host,{scrollWheelZoom:false,zoomSnap:0.25}).setView(xy,15.5);
+ m.attributionControl.setPrefix(false);
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
  L.marker(xy,{icon:L.divIcon({html:heart,className:'bay-heart',iconSize:[106,76],iconAnchor:[53,40]}),interactive:false}).addTo(m);
  }catch(e){host.innerHTML='<div class="bay-notice">Шатёр «Sunny Bay»<br>Откройте карту по одной из ссылок ниже.</div>'}
