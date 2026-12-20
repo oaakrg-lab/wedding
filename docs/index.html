@@ -114,9 +114,9 @@ body .wine{background:radial-gradient(ellipse at 98% 5%,#fce8e5,transparent 49%)
  .request-list p{text-wrap:pretty}
 }
 </style><style>
-#countdown{width:min(94%,43rem);margin:clamp(2rem,7vw,4rem) auto 0;padding-top:clamp(1.45rem,5vw,2.7rem);border-top:1px solid #dcc7c6}
-#countdown h2{color:#361e20;font:400 clamp(1.8rem,8.35vw,4rem)/1.32 "Great Vibes",Georgia,serif;letter-spacing:normal;margin:0 auto .55em;text-wrap:balance}
-#countdown .timer{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:0;align-items:center}
+#countdown{width:min(94%,43rem);margin:clamp(2rem,7vw,4rem) auto 0;padding-top:0;border-top:none}
+#countdown h2{color:#361e20;font:400 clamp(2.8rem,15vw,5.25rem)/1.12 "Great Vibes",Georgia,serif;letter-spacing:normal;margin:0 auto .42em;text-wrap:balance}
+#countdown .timer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:center}
 #countdown .remaining{min-width:0;gap:clamp(.45rem,1.8vw,.9rem)}
 #countdown .remaining+.remaining{border-left:1px solid #d5baba}
 #countdown .digits{font-size:min(6.9vw,3rem);gap:.07em;height:1em}
@@ -165,12 +165,12 @@ body .wine{background:radial-gradient(ellipse at 98% 5%,#fce8e5,transparent 49%)
 <p>Будем рады видеть вас в любом торжественном наряде.</p></div></section></div>
 <section id="countdown" class="countdown">
 <div style="visibility:hidden">
-<h2>До дня нашей свадьбы</h2>
+<h2>До дня<br>нашей свадьбы</h2>
 <div role="timer" class="timer" aria-label="До начала праздника" aria-live="off">
 <div class="remaining"><span class="digits"></span><span>дней</span></div>
 <div class="remaining"><span class="digits"></span><span>часов</span></div>
 <div class="remaining"><span class="digits"></span><span>минут</span></div>
-<div class="remaining"><span class="digits"></span><span>секунд</span></div>
+
 </div></div></section>
 <script>(()=>{"use strict";
 const date = Date.parse("2027-07-15T14:00:00+03:00");
@@ -190,13 +190,13 @@ function ending(n,forms){
   if(n%100>10&&n%100<20)return forms[2];
   return forms[n%10===1?0:n%10>=2&&n%10<=4?1:2];
 }
-function remaining(){return Math.max(0,Math.ceil((date-Date.now())/1000))}
-const labels=[["день","дня","дней"],["час","часа","часов"],["минута","минуты","минут"],["секунда","секунды","секунд"]];
+function remaining(){return Math.max(0,Math.ceil((date-Date.now())/60000))}
+const labels=[["день","дня","дней"],["час","часа","часов"],["минута","минуты","минут"]];
 
 function updateCountdown() {
   const box = document.getElementById("countdown");
-  const seconds = remaining();
-  if (seconds === 0) {
+  const minutes = remaining();
+  if (minutes === 0) {
     if(box.querySelector(".arrived")) return;
     const greeting = document.createElement("p");
     greeting.className = "arrived";
@@ -204,7 +204,7 @@ function updateCountdown() {
     box.replaceChildren(greeting);
     return;
   }
-  const numbers = [Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];
+  const numbers = [Math.floor(minutes/1440),Math.floor(minutes/60)%24,minutes%60];
   box.querySelectorAll(".remaining").forEach((item,i) => {
     const value = numbers[i];
     if(item.dataset.value===String(value)) return;
@@ -220,7 +220,7 @@ function updateCountdown() {
 }
 
 updateCountdown();
-setInterval(updateCountdown,1000);
+setInterval(updateCountdown,5000);
 document.addEventListener("visibilitychange",updateCountdown);
 })()</script></div>
 <section id="rsvp" class="attendance copy">
