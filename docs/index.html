@@ -172,7 +172,12 @@ body .wine{background:radial-gradient(ellipse at 98% 5%,#fce8e5,transparent 49%)
  .requests::before{width:50%;mask-image:radial-gradient(ellipse at bottom right,black,transparent 70%)}
  .requests::after{--size:min(32vw,26rem)}
 }
-</style><style>.location .map{display:block;height:auto;aspect-ratio:auto;background:transparent;overflow:visible}.venue-frame{position:relative;isolation:isolate;overflow:hidden;height:clamp(320px,47svh,470px);background:#faf3ea}.venue-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px auto 0;padding:0 4%;max-width:520px}.location .venue-links a{display:grid;place-content:center;text-align:center;text-decoration:none;background:#fff8f7;color:#823444;border:1px solid #b7848c;border-radius:12px;min-height:60px;font:500 clamp(14px,3.8vw,17px)/1.3 system-ui,sans-serif}.location .venue-links a:is(:hover,:focus-visible){color:white;background:#823444}</style></head>
+</style><style>.location .map{display:block;height:auto;aspect-ratio:auto;background:transparent;overflow:visible}.venue-frame{position:relative;isolation:isolate;overflow:hidden;height:clamp(320px,47svh,470px);background:#faf3ea}.venue-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px auto 0;padding:0 4%;max-width:520px}.location .venue-links a{display:grid;place-content:center;text-align:center;text-decoration:none;background:#fff8f7;color:#823444;border:1px solid #b7848c;border-radius:12px;min-height:60px;font:500 clamp(14px,3.8vw,17px)/1.3 system-ui,sans-serif}.location .venue-links a:is(:hover,:focus-visible){color:white;background:#823444}</style><style>
+.venue-frame .heart-start{position:absolute;inset:0;z-index:3;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y;box-shadow:none}
+.venue-frame .heart-start:focus-visible{outline:3px solid #883b4a;outline-offset:-4px}
+.heart-start svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-96%);width:56px;height:50px;filter:drop-shadow(0 3px 4px #57182945);overflow:visible}
+.heart-start span{position:absolute;top:calc(50% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#fffafa;color:#722939;border-radius:20px;padding:4px 13px;font:18px/1.2 Georgia,serif;box-shadow:0 2px 8px #56213324}
+</style></head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <filter id="berry" color-interpolation-filters="sRGB"><feFlood flood-color="#8b3948"/><feComposite in2="SourceAlpha" operator="in"/></filter>
@@ -195,7 +200,7 @@ body .wine{background:radial-gradient(ellipse at 98% 5%,#fce8e5,transparent 49%)
 <section id="location" class="location">
 <div class="location-text copy">
 <h2 class="venue location-title">Локация</h2>
-<p>Для вашего удобства мы подготовили <a class="text-link" href="https://yandex.ru/maps/org/sunny_bay/87973404963/?z=16" target="_blank" rel="noopener noreferrer" aria-label="Открыть карту Sunny Bay в новой вкладке">карту</a>. Надеемся, что вы легко найдёте место проведения свадьбы и порадуете нас своим присутствием!</p></div><div class="map"><div class="venue-frame"><iframe title="Шатёр Sunny Bay на Яндекс Картах" style="border:none;display:block;width:100%;height:100%" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=37.713955%2C55.984318&amp;z=17&amp;l=map&amp;pt=37.713955%2C55.984318%2Cpm2rdm" allowfullscreen></iframe></div><div class="venue-links"><a href="https://yandex.ru/maps/org/sunny_bay/87973404963/?z=16" target="_blank" rel="noopener noreferrer">Открыть в<br>Яндекс Картах</a><a href="https://2gis.ru/moscow/geo/37.713955,55.984318?m=37.713955%2C55.984318%2F17" target="_blank" rel="noopener noreferrer">Открыть в<br>2ГИС</a></div></div>
+<p>Для вашего удобства мы подготовили <a class="text-link" href="https://yandex.ru/maps/org/sunny_bay/87973404963/?z=16" target="_blank" rel="noopener noreferrer" aria-label="Открыть карту Sunny Bay в новой вкладке">карту</a>. Надеемся, что вы легко найдёте место проведения свадьбы и порадуете нас своим присутствием!</p></div><div class="map"><div class="venue-frame"><iframe title="Шатёр Sunny Bay на Яндекс Картах" style="border:none;display:block;width:100%;height:100%" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=37.713955%2C55.984318&amp;z=17&amp;l=map&amp;pt=37.713955%2C55.984318%2Cpm2rdm" allowfullscreen></iframe><template id="heart-preview"><button type="button" class="heart-start" aria-label="Sunny Bay — включить интерактивную карту"><svg viewBox="0 0 56 50" aria-hidden="true"><path d="M28 48C23 43 2 30 2 16C2 1 19 -3 28 9C37 -3 54 1 54 16C54 30 33 43 28 48Z" fill="#883B4A" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg><span>Sunny Bay</span></button></template></div><div class="venue-links"><a href="https://yandex.ru/maps/org/sunny_bay/87973404963/?z=16" target="_blank" rel="noopener noreferrer">Открыть в<br>Яндекс Картах</a><a href="https://2gis.ru/moscow/geo/37.713955,55.984318?m=37.713955%2C55.984318%2F17" target="_blank" rel="noopener noreferrer">Открыть в<br>2ГИС</a></div></div>
 <div class="venue-details copy" id="moscow"><a class="place" href="https://yandex.ru/maps/org/sunny_bay/87973404963/?z=16" target="_blank" rel="noopener noreferrer" aria-label="Москва. Пирогово Эвент, шатёр Sunny Bay. Открыть в Яндекс Картах"><img class="lettering city" src="./ink/city.svg" width="246" height="48" alt="Москва" draggable="false"/><img class="lettering bay" src="./ink/bay.svg" width="677" height="98" alt="Пирогово Эвент, шатёр «Sunny Bay»" draggable="false"/></a></div></section>
 <div id="programme" class="festivities wine tear-both">
 <div class="agenda">
@@ -300,5 +305,13 @@ document.addEventListener("visibilitychange",updateCountdown);
 <div class="farewell wine tear-top" aria-hidden="true"></div></footer></main>
 
 
-</body>
+<script>
+(()=>{
+ const t=document.getElementById('heart-preview'), map=t.previousElementSibling, b=t.content.firstElementChild.cloneNode(true);
+ const activate=()=>{b.remove();map.removeEventListener('focus',activate)};
+ b.addEventListener('click',e=>{activate();if(!e.detail)map.focus()});
+ map.addEventListener('focus',activate);
+ t.before(b);
+})();
+</script></body>
 </html>
